@@ -41,6 +41,7 @@ export type Purchase = {
   reject_reason: string | null
   starts_at: string | null
   ends_at: string | null
+  unlock_all?: boolean
   created_at: string
 }
 
@@ -144,6 +145,9 @@ export async function loadMyPurchases(): Promise<Purchase[]> {
 }
 
 export type Access = { purchase_id: string; starts_at: string; ends_at: string; unlocked_day: number }
+
+// course_access returns a very large day when Dleat unlocked every video.
+export const ALL_UNLOCKED_DAY = 100000
 
 export async function loadAccess(courseId: string): Promise<Access | null> {
   if (!supabase) return null

@@ -193,6 +193,24 @@ function Students({ catalogue }: { catalogue: Catalogue }) {
     list.reload()
   }
 
+  async function toggleUnlock(p: Row) {
+    if (!supabase) return
+    const name = p.profile?.full_name || 'this student'
+    const question = p.unlock_all
+      ? `Go back to one video per day for ${name}?`
+      : `Open every video now for ${name}?`
+    if (!window.confirm(question)) return
+    const { error } = await supabase.rpc('set_unlock_all', { p_purchase_id: p.id, p_unlock: !p.unlock_all })
+    setError(
+      error
+        ? error.message.includes('set_unlock_all')
+          ? 'The database is not updated yet. Run the "unlock all" SQL in Supabase first.'
+          : error.message
+        : null,
+    )
+    list.reload()
+  }
+
   if (list.loading) return <p className="muted">Loading...</p>
   if (list.error) return <p className="error">{list.error}</p>
 
@@ -240,9 +258,19 @@ function Students({ catalogue }: { catalogue: Catalogue }) {
                   <td>{p.status === 'approved' ? left : '–'}</td>
                   <td>
                     {p.status === 'approved' && (
-                      <button className="btn ghost small" type="button" onClick={() => extend(p)}>
-                        Extra days
-                      </button>
+                      <div className="row-actions">
+                        <button className="btn ghost small" type="button" onClick={() => extend(p)}>
+                          Extra days
+                        </button>
+                        <button
+                          className={p.unlock_all ? 'btn gold small' : 'btn ghost small'}
+                          type="button"
+                          onClick={() => toggleUnlock(p)}
+                          title={p.unlock_all ? 'Every video is open. Click to go back to one per day.' : 'Open every video now'}
+                        >
+                          {p.unlock_all ? 'All videos open ✓' : 'Unlock all videos'}
+                        </button>
+                      </div>
                     )}
                   </td>
                 </tr>
