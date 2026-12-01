@@ -1,6 +1,6 @@
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
-import { daysLeft, loadAccess, loadCatalogue, loadLessons, loadVideos } from '../lib/data'
+import { ALL_UNLOCKED_DAY, daysLeft, loadAccess, loadCatalogue, loadLessons, loadVideos } from '../lib/data'
 import { useI18n } from '../lib/i18n'
 import { useLoad } from '../lib/useLoad'
 import NotFound from './NotFound'
@@ -52,7 +52,9 @@ export default function Learn() {
   }
 
   const open = lessons.filter((l) => l.day <= unlocked)
-  const todays = open[open.length - 1]
+  // With every video unlocked there is no "today's lesson", so start at lesson 1.
+  const allOpen = (access?.unlocked_day ?? 0) >= ALL_UNLOCKED_DAY
+  const todays = allOpen ? open[0] : open[open.length - 1]
   const chosenDay = Number(params.get('day'))
   const current = open.find((l) => l.day === chosenDay) ?? todays
   const videoId = current ? videos[current.id] : undefined
@@ -116,7 +118,7 @@ export default function Learn() {
                       {t('dayN')} {l.day}
                     </span>
                     <span>{pick(l, 'title')}</span>
-                    {l.id === todays?.id && !isAdmin && <span className="pill approved">{t('today')}</span>}
+                    {l.id === todays?.id && !isAdmin && !allOpen && <span className="pill approved">{t('today')}</span>}
                   </button>
                 ) : (
                   <div>

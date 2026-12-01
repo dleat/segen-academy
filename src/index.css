@@ -300,3 +300,4 @@ select { width: auto }
   .clip.open:nth-child(5) { animation-delay: .24s }
   @keyframes rise { from { transform: translateY(6px) } to { transform: none } }
 }
+.row-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end }
