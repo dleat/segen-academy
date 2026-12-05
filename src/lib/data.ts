@@ -42,6 +42,7 @@ export type Purchase = {
   starts_at: string | null
   ends_at: string | null
   unlock_all?: boolean
+  deactivated?: boolean
   created_at: string
 }
 

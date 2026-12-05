@@ -30,7 +30,7 @@ export default function MyCourses() {
         {purchases.map((p) => {
           const offer = catalogue.offers.find((o) => o.id === p.offer_id)
           const courses = catalogue.courses.filter((c) => offer?.course_ids.includes(c.id))
-          const active = p.status === 'approved' && p.ends_at && new Date(p.ends_at) > new Date()
+          const active = p.status === 'approved' && !p.deactivated && p.ends_at && new Date(p.ends_at) > new Date()
           const left = p.ends_at ? daysLeft(p.ends_at) : 0
           return (
             <article className="card my-item" key={p.id}>

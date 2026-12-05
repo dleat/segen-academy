@@ -211,6 +211,24 @@ function Students({ catalogue }: { catalogue: Catalogue }) {
     list.reload()
   }
 
+  async function toggleDeactivated(p: Row) {
+    if (!supabase) return
+    const name = p.profile?.full_name || 'this student'
+    const question = p.deactivated
+      ? `Turn the videos back on for ${name}?`
+      : `Lock the videos for ${name}? Nothing is deleted, and you can reactivate later.`
+    if (!window.confirm(question)) return
+    const { error } = await supabase.rpc('set_deactivated', { p_purchase_id: p.id, p_deactivated: !p.deactivated })
+    setError(
+      error
+        ? error.message.includes('set_deactivated')
+          ? 'The database is not updated yet. Run the "deactivate" SQL in Supabase first.'
+          : error.message
+        : null,
+    )
+    list.reload()
+  }
+
   if (list.loading) return <p className="muted">Loading...</p>
   if (list.error) return <p className="error">{list.error}</p>
 
@@ -249,6 +267,8 @@ function Students({ catalogue }: { catalogue: Catalogue }) {
                       <span className="pill rejected" title={p.reject_reason ?? ''}>
                         Rejected
                       </span>
+                    ) : p.deactivated ? (
+                      <span className="pill rejected">Deactivated</span>
                     ) : left > 0 ? (
                       <span className="pill approved">Active</span>
                     ) : (
@@ -269,6 +289,14 @@ function Students({ catalogue }: { catalogue: Catalogue }) {
                           title={p.unlock_all ? 'Every video is open. Click to go back to one per day.' : 'Open every video now'}
                         >
                           {p.unlock_all ? 'All videos open ✓' : 'Unlock all videos'}
+                        </button>
+                        <button
+                          className={p.deactivated ? 'btn gold small' : 'btn ghost small'}
+                          type="button"
+                          onClick={() => toggleDeactivated(p)}
+                          title={p.deactivated ? 'Videos are locked. Click to turn them back on.' : 'Lock the videos (for example, not paid)'}
+                        >
+                          {p.deactivated ? 'Reactivate' : 'Deactivate'}
                         </button>
                       </div>
                     )}
