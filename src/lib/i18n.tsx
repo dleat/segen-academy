@@ -76,6 +76,8 @@ const en = {
   // learn
   locked: 'Locked', opensIn: 'Opens in', opensTomorrow: 'Opens tomorrow', days: 'days', today: 'Today',
   noAccess: 'This course is not open for you. Buy it, or wait for your payment to be approved.',
+  blockedTitle: 'Your account is paused',
+  blockedText: 'Your access is paused because your payment has not been received. Please pay and contact Dleat. When your account is opened again you continue from the same lesson, with the same days left.',
   courseEnded: 'Your month for this course has ended.',
   noVideo: 'This lesson has no video yet.', dayOf: 'of',
 
@@ -142,6 +144,8 @@ const ti: Partial<Dict> = {
   rejectedReason: 'ምኽንያት', tryAgain: 'ሓድሽ ቅብሊት ስደድ', sentOn: 'ዝተላእከሉ',
   locked: 'ዕጹው', opensIn: 'ዝኽፈተሉ ድሕሪ', opensTomorrow: 'ጽባሕ ይኽፈት', days: 'መዓልትታት', today: 'ሎሚ',
   noAccess: 'እዚ ኮርስ ንዓኻ ክፉት ኣይኮነን። ግዛእዎ፡ ወይ ክፍሊትካ ክሳብ ዝረጋገጽ ተጸበ።',
+  blockedTitle: 'ኣካውንትካ ንግዚኡ ተዓጽዩ ኣሎ',
+  blockedText: 'ክፍሊትካ ስለ ዘይተቐበልናዮ ኣካውንትካ ንግዚኡ ተዓጽዩ ኣሎ። በጃኻ ክፈል እሞ ንድለት ርኸቦ። ኣካውንትካ ምስ ተኸፍተ ካብታ ዝበጻሕካያ ትምህርቲ ብተመሳሳሊ ዝተረፈ መዓልትታት ትቕጽል።',
   courseEnded: 'ናይዚ ኮርስ ወርሒ ተወዲኡ።',
   noVideo: 'እዚ ትምህርቲ ገና ቪድዮ የብሉን።', dayOf: 'ካብ',
   loading: 'ይጽዕን ኣሎ...', error: 'ጌጋ ተፈጢሩ', loadFailed: 'ኮርሳት ክጽዓኑ ኣይከኣሉን። በጃኹም ገጹ ኣሐድሱ፡ እንተ ቀጺሉ ን ድለት ርኸቡ።', notFound: 'ገጽ ኣይተረኽበን', home: 'መበገሲ', save: 'ዕቀብ', saved: 'ተዓቂቡ',

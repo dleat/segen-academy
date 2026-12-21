@@ -31,6 +31,17 @@ the work. Admin has two new tabs for this: *Job editors* and *Jobs*.
 To turn it on, run `supabase/migrations/20261005000000_jobs.sql` once in the
 Supabase *SQL Editor*. It only adds new tables, so the academy is not touched.
 
+## Blocking a student who has not paid
+
+In *Admin > Students*, each student has a **Block** button. A blocked student
+sees only an "account paused" page with Dleat's phone and WhatsApp, and no
+video opens for them. **Unblock** opens everything again, and the time they
+were blocked is added back, so they continue on the same lesson with the same
+days left. Nothing is deleted.
+
+To turn it on, run `supabase/migrations/20261221000000_block_students.sql`
+once in the Supabase *SQL Editor*.
+
 ## How it is built
 
 - **Website:** React + Vite, a static site hosted on Cloudflare Pages
