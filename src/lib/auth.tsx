@@ -9,6 +9,9 @@ export type Profile = {
   country: string
   language: 'en' | 'ti'
   is_admin: boolean
+  // Set by Dleat in Admin when a student has not paid. Missing before the block migration.
+  blocked?: boolean
+  blocked_at?: string | null
 }
 
 type Auth = {

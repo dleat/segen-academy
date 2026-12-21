@@ -30,7 +30,7 @@ export default function Layout() {
           <nav aria-label="Main">
             <NavLink to="/courses">{t('navCourses')}</NavLink>
             <NavLink to="/jobs">{t('navJobs')}</NavLink>
-            {session && <NavLink to="/my">{t('navMy')}</NavLink>}
+            {session && !profile?.blocked && <NavLink to="/my">{t('navMy')}</NavLink>}
             {profile?.is_admin && <NavLink to="/admin">{t('navAdmin')}</NavLink>}
           </nav>
           <div className="lang" role="group" aria-label="Language">
@@ -61,13 +61,30 @@ export default function Layout() {
         <nav className="mobile-nav wrap" aria-label="Main">
           <NavLink to="/courses">{t('navCourses')}</NavLink>
           <NavLink to="/jobs">{t('navJobs')}</NavLink>
-          {session && <NavLink to="/my">{t('navMy')}</NavLink>}
+          {session && !profile?.blocked && <NavLink to="/my">{t('navMy')}</NavLink>}
           {profile?.is_admin && <NavLink to="/admin">{t('navAdmin')}</NavLink>}
         </nav>
       </header>
 
       <main>
-        <Outlet />
+        {profile?.blocked && !profile.is_admin ? (
+          <div className="wrap page narrow">
+            <h1 className="page-title">{t('blockedTitle')}</h1>
+            <div className="card">
+              <p>{t('blockedText')}</p>
+              <div className="cta">
+                <a className="btn gold" href={`https://wa.me/${CONTACT_PHONE.replace('+', '')}`} target="_blank" rel="noreferrer">
+                  WhatsApp
+                </a>
+                <a className="btn ghost" href={`tel:${CONTACT_PHONE}`}>
+                  {formatPhone(CONTACT_PHONE)}
+                </a>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <Outlet />
+        )}
       </main>
 
       <footer>

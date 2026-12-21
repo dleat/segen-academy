@@ -17,7 +17,7 @@ import { EditorsAdmin, JobsAdmin } from './AdminJobs'
 
 // Dleat's private area. Kept in English only.
 
-type Row = Purchase & { profile: Pick<Profile, 'full_name' | 'phone' | 'country'> | null }
+type Row = Purchase & { profile: Pick<Profile, 'full_name' | 'phone' | 'country' | 'blocked' | 'blocked_at'> | null }
 
 const TABS = [
   ['payments', 'Payments to approve'],
@@ -34,7 +34,8 @@ async function loadPurchases(status: Purchase['status'][]): Promise<Row[]> {
   if (!supabase) return []
   const { data, error } = await supabase
     .from('purchases')
-    .select('*, profile:profiles(full_name, phone, country)')
+    // profiles(*) so the list still loads before the block migration has run.
+    .select('*, profile:profiles(*)')
     .in('status', status)
     .order('created_at', { ascending: status.includes('waiting') })
   if (error) throw error
@@ -211,9 +212,29 @@ function Students({ catalogue }: { catalogue: Catalogue }) {
     list.reload()
   }
 
+  async function toggleBlock(p: Row) {
+    if (!supabase) return
+    const name = p.profile?.full_name || 'this student'
+    const blocked = p.profile?.blocked ?? false
+    const question = blocked
+      ? `Unblock ${name}? They continue from the same lesson, with the same days left as when you blocked them.`
+      : `Block ${name}? They will not be able to use the website or watch any video until you unblock them. Nothing is deleted.`
+    if (!window.confirm(question)) return
+    const { error } = await supabase.rpc('set_blocked', { p_user_id: p.user_id, p_blocked: !blocked })
+    setError(
+      error
+        ? error.message.includes('set_blocked')
+          ? 'The database is not updated yet. Run the "block students" SQL in Supabase first.'
+          : error.message
+        : null,
+    )
+    list.reload()
+  }
+
   if (list.loading) return <p className="muted">Loading...</p>
   if (list.error) return <p className="error">{list.error}</p>
 
+  const blockedCount = new Set((list.data ?? []).filter((p) => p.profile?.blocked).map((p) => p.user_id)).size
   const q = query.trim().toLowerCase()
   const rows = (list.data ?? []).filter(
     (p) => !q || `${p.profile?.full_name} ${p.profile?.phone}`.toLowerCase().includes(q),
@@ -223,6 +244,11 @@ function Students({ catalogue }: { catalogue: Catalogue }) {
     <>
       <input className="search" type="search" placeholder="Search by name or phone" value={query} onChange={(e) => setQuery(e.target.value)} />
       {error && <p className="error">{error}</p>}
+      {blockedCount > 0 && (
+        <p className="muted">
+          {blockedCount} {blockedCount === 1 ? 'student is' : 'students are'} blocked. Block and Unblock work on the whole student, all their courses.
+        </p>
+      )}
       <div className="table-wrap">
         <table className="table">
           <thead>
@@ -245,7 +271,11 @@ function Students({ catalogue }: { catalogue: Catalogue }) {
                   </td>
                   <td>{offerTitle(catalogue, p.offer_id)}</td>
                   <td>
-                    {p.status === 'rejected' ? (
+                    {p.profile?.blocked ? (
+                      <span className="pill rejected" title={p.profile.blocked_at ? `Blocked ${when(p.profile.blocked_at)}` : ''}>
+                        Blocked
+                      </span>
+                    ) : p.status === 'rejected' ? (
                       <span className="pill rejected" title={p.reject_reason ?? ''}>
                         Rejected
                       </span>
@@ -255,23 +285,33 @@ function Students({ catalogue }: { catalogue: Catalogue }) {
                       <span className="pill ended">Ended</span>
                     )}
                   </td>
-                  <td>{p.status === 'approved' ? left : '–'}</td>
+                  <td>{p.status === 'approved' ? (p.profile?.blocked ? `${left} (paused)` : left) : '–'}</td>
                   <td>
-                    {p.status === 'approved' && (
-                      <div className="row-actions">
-                        <button className="btn ghost small" type="button" onClick={() => extend(p)}>
-                          Extra days
-                        </button>
-                        <button
-                          className={p.unlock_all ? 'btn gold small' : 'btn ghost small'}
-                          type="button"
-                          onClick={() => toggleUnlock(p)}
-                          title={p.unlock_all ? 'Every video is open. Click to go back to one per day.' : 'Open every video now'}
-                        >
-                          {p.unlock_all ? 'All videos open ✓' : 'Unlock all videos'}
-                        </button>
-                      </div>
-                    )}
+                    <div className="row-actions">
+                      <button
+                        className={p.profile?.blocked ? 'btn gold small' : 'btn ghost small'}
+                        type="button"
+                        onClick={() => toggleBlock(p)}
+                        title={p.profile?.blocked ? 'Open the website again for this student' : 'Stop this student from using the website'}
+                      >
+                        {p.profile?.blocked ? 'Unblock' : 'Block'}
+                      </button>
+                      {p.status === 'approved' && (
+                        <>
+                          <button className="btn ghost small" type="button" onClick={() => extend(p)}>
+                            Extra days
+                          </button>
+                          <button
+                            className={p.unlock_all ? 'btn gold small' : 'btn ghost small'}
+                            type="button"
+                            onClick={() => toggleUnlock(p)}
+                            title={p.unlock_all ? 'Every video is open. Click to go back to one per day.' : 'Open every video now'}
+                          >
+                            {p.unlock_all ? 'All videos open ✓' : 'Unlock all videos'}
+                          </button>
+                        </>
+                      )}
+                    </div>
                   </td>
                 </tr>
               )
