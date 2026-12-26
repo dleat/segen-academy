@@ -102,3 +102,16 @@ work, and logging in and buying are turned off.
 
 To run Supabase locally instead, install Docker and run `npx supabase start`;
 it applies the migrations automatically.
+
+## New Year special (1 to 7 January 2027)
+
+From 1 January until the end of 7 January (Ethiopian time) a gold banner with
+confetti and a countdown sits above the menu, and the payment page says the
+student gets 7 extra days. On 6 and 7 January the banner greets for Genna.
+It turns itself off on 8 January; nothing needs to be removed.
+
+In *Admin > Payments to approve*, a payment sent during that week shows a
+**New Year +7 days** label, and approving it adds the 7 days at once.
+
+To see the banner before 1 January, open the site with `?newyear=1`
+(`?newyear=genna` for the Genna greeting, `?newyear=0` to hide it again).

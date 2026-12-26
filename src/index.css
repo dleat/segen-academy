@@ -301,3 +301,34 @@ select { width: auto }
   @keyframes rise { from { transform: translateY(6px) } to { transform: none } }
 }
 .row-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end }
+
+/* New Year special banner (1 to 7 January) */
+.ny-banner { position: relative; overflow: hidden; border-bottom: 1px solid var(--gold-dim); background: radial-gradient(120% 160% at 0% 0%, color-mix(in srgb, var(--gold) 26%, var(--panel)), var(--panel) 55%), var(--panel) }
+.ny-inner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap; padding-block: 14px }
+.ny-text { display: grid; gap: 2px; min-width: 0 }
+.ny-title { font: 800 20px/1.2 var(--display); font-stretch: 115%; color: var(--gold-hi); letter-spacing: .01em }
+html[lang='ti'] .ny-title { font-family: var(--ethiopic); font-weight: 700 }
+.ny-gift { font-size: 14.5px; color: var(--text) }
+.ny-side { display: flex; align-items: center; gap: 14px; flex-wrap: wrap }
+.ny-count { display: grid; gap: 4px }
+.ny-ends { font: 500 11px/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em }
+html[lang='ti'] .ny-ends { font-family: var(--ethiopic); text-transform: none; letter-spacing: 0; font-size: 12px }
+.ny-cells { display: flex; align-items: baseline; gap: 2px; font-family: var(--mono) }
+.ny-cells b { font: 600 17px/1 var(--mono); color: var(--text); background: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 5px 6px; min-width: 2.1em; text-align: center }
+.ny-cells small { font-size: 11px; color: var(--gold); margin-right: 6px }
+.ny-confetti { position: absolute; inset: 0; pointer-events: none }
+.ny-confetti i { position: absolute; top: -14px; background: var(--gold); opacity: .55; border-radius: 1px; transform: rotate(20deg) }
+.ny-confetti i:nth-child(3n) { background: var(--gold-hi) }
+.ny-confetti i:nth-child(4n) { background: var(--text); opacity: .35 }
+.ny-confetti i.round { border-radius: 50% }
+@media (prefers-reduced-motion: no-preference) {
+  .ny-confetti i { animation: ny-fall linear infinite }
+  @keyframes ny-fall {
+    from { transform: translateY(0) rotate(0deg) }
+    to { transform: translateY(240px) rotate(540deg) }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ny-confetti { display: none }
+}
+.ny-pill { display: inline-block; font: 600 12px/1 var(--mono); color: var(--ink); background: var(--gold-hi); padding: 5px 8px; border-radius: 6px }

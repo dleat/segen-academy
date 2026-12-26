@@ -2,6 +2,7 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
 import { useI18n } from '../lib/i18n'
 import { isConnected } from '../lib/supabase'
+import NewYearBanner from './NewYearBanner'
 
 export const CONTACT_PHONE = '+251979298765'
 
@@ -18,6 +19,7 @@ export default function Layout() {
   return (
     <>
       {!isConnected && <div className="note">{t('notConnected')}</div>}
+      <NewYearBanner />
       <header>
         <div className="wrap bar">
           <Link className="brand" to="/" aria-label="Segen Editing Academy home">
