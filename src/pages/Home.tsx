@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import CourseCards from '../components/CourseCards'
+import NewYearSpin from '../components/NewYearSpin'
 import { CONTACT_PHONE, formatPhone } from '../components/Layout'
 import { loadCatalogue } from '../lib/data'
 import { useI18n } from '../lib/i18n'
@@ -74,6 +75,8 @@ export default function Home() {
           </div>
         </div>
       </div>
+
+      {catalogue.data && <NewYearSpin catalogue={catalogue.data} />}
 
       <section id="courses">
         <div className="wrap">

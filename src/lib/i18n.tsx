@@ -85,6 +85,17 @@ const en = {
   loading: 'Loading...', error: 'Something went wrong', loadFailed: 'The courses could not be loaded. Please refresh the page, or contact Dleat if this keeps happening.', notFound: 'Page not found', home: 'Home', save: 'Save', saved: 'Saved',
   contact: 'Contact', footerRights: 'Segen Editing Academy',
 
+  // New Year special (1 to 7 January)
+  nyLabel: 'New Year special', nyTitle: 'Happy New Year 2027!', nyGenna: 'Merry Genna!',
+  nyGift: 'Pay for any course by 7 January and get 7 extra days free.',
+  nyEnds: 'Offer ends in', nyD: 'd', nyH: 'h', nyM: 'm', nyS: 's',
+  nyBuy: 'New Year gift: you get 7 extra days free when Dleat approves this payment.',
+  nyPlus7: '+ 7 extra days free',
+  spinEyebrow: 'New Year game', spinTitle: 'Spin for your 2027 course',
+  spinSub: 'Not sure where to start? Tap Spin and let the new year choose for you.',
+  spinWho: 'Which course is yours?', spinBtn: 'Spin', spinAgain: 'Spin again',
+  spinResult: 'Your course for 2027', spinBuy: 'Start this course',
+
   ...jobsEn,
 }
 
@@ -150,6 +161,16 @@ const ti: Partial<Dict> = {
   noVideo: 'እዚ ትምህርቲ ገና ቪድዮ የብሉን።', dayOf: 'ካብ',
   loading: 'ይጽዕን ኣሎ...', error: 'ጌጋ ተፈጢሩ', loadFailed: 'ኮርሳት ክጽዓኑ ኣይከኣሉን። በጃኹም ገጹ ኣሐድሱ፡ እንተ ቀጺሉ ን ድለት ርኸቡ።', notFound: 'ገጽ ኣይተረኽበን', home: 'መበገሲ', save: 'ዕቀብ', saved: 'ተዓቂቡ',
   contact: 'ርኸበና', footerRights: 'ሰገን ኤዲቲንግ ኣካዳሚ',
+
+  nyLabel: 'ፍሉይ ናይ ሓድሽ ዓመት', nyTitle: 'ርሑስ ሓድሽ ዓመት 2027!', nyGenna: 'ርሑስ በዓል ልደት!',
+  nyGift: 'ክሳብ 7 ጥሪ ዝኾነ ኮርስ ክፈል፡ 7 ተወሳኺ መዓልታት ብነጻ ውሰድ።',
+  nyEnds: 'ዝተረፈ ግዜ',
+  nyBuy: 'ህያብ ሓድሽ ዓመት፦ ድለት ነዚ ክፍሊት ምስ ኣጽደቐ፡ 7 ተወሳኺ መዓልታት ብነጻ ትረክብ።',
+  nyPlus7: '+ 7 ተወሳኺ መዓልታት ብነጻ',
+  spinEyebrow: 'ጸወታ ሓድሽ ዓመት', spinTitle: 'ዙርዮ፡ ናይ 2027 ኮርስካ ርከብ',
+  spinSub: 'ካበይ ክትጅምር ኣይፈለጥካን? ዙርዮ ጠውቕ፡ ሓድሽ ዓመት ይምረጸልካ።',
+  spinWho: 'ኣየናይ ኮርስ ናትካ እዩ?', spinBtn: 'ዙርዮ', spinAgain: 'ደጊምካ ዙርዮ',
+  spinResult: 'ናይ 2027 ኮርስካ', spinBuy: 'ነዚ ኮርስ ጀምር',
 
   ...jobsTi,
 }
