@@ -115,3 +115,7 @@ In *Admin > Payments to approve*, a payment sent during that week shows a
 
 To see the banner before 1 January, open the site with `?newyear=1`
 (`?newyear=genna` for the Genna greeting, `?newyear=0` to hide it again).
+
+During the same week the logo gets twinkling stars and a 2027 tag, and the
+homepage has a "Spin for your 2027 course" game that rolls through the courses
+and recommends one.

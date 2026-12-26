@@ -357,3 +357,50 @@ html[lang='ti'] .ny-ends { font-family: var(--ethiopic); text-transform: none; l
   .ny-confetti, .ny-fireworks { display: none }
 }
 .ny-pill { display: inline-block; font: 600 12px/1 var(--mono); color: var(--ink); background: var(--gold-hi); padding: 5px 8px; border-radius: 6px }
+
+/* New Year logo: twinkling stars and a 2027 tag on the logo */
+.logo-box { position: relative; display: block; flex-shrink: 0 }
+.logo-party { position: absolute; inset: 0; pointer-events: none }
+.logo-party i { position: absolute; font-style: normal; color: var(--gold-hi); font-size: 11px; line-height: 1; text-shadow: 0 0 6px var(--gold) }
+.logo-party i:nth-child(1) { top: -7px; left: -6px }
+.logo-party i:nth-child(2) { top: -9px; right: 10px; font-size: 9px }
+.logo-party i:nth-child(3) { bottom: -6px; right: -7px; font-size: 13px }
+.logo-party em { position: absolute; right: -10px; top: -9px; font: 700 9px/1 var(--mono); font-style: normal; color: var(--ink); background: var(--gold-hi); padding: 2px 4px; border-radius: 4px; transform: rotate(8deg) }
+.brand.festive b { background: linear-gradient(100deg, var(--text) 0%, var(--text) 40%, var(--gold-hi) 50%, var(--text) 60%, var(--text) 100%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent }
+
+/* New Year spin game on the homepage */
+.ny-spin-section { padding-block: 28px }
+.ny-spin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; padding: 24px; border: 1px solid var(--gold); border-radius: 14px; background: linear-gradient(120deg, color-mix(in srgb, var(--gold) 16%, var(--panel)), var(--panel) 65%) }
+.ny-spin h2 { margin-top: 6px }
+.ny-spin p { margin: 0 }
+.ny-spin-play { display: grid; gap: 14px }
+.ny-reel { position: relative; height: 92px; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--ink); display: flex; align-items: center; padding: 0 16px }
+.ny-reel::before, .ny-reel::after { content: ''; position: absolute; left: 0; right: 0; height: 18px; z-index: 1; pointer-events: none }
+.ny-reel::before { top: 0; background: linear-gradient(var(--ink), transparent) }
+.ny-reel::after { bottom: 0; background: linear-gradient(transparent, var(--ink)) }
+.ny-reel-item { display: flex; align-items: center; gap: 14px; min-width: 0 }
+.ny-reel-item strong { font: 700 19px/1.2 var(--display); font-stretch: 112% }
+html[lang='ti'] .ny-reel-item strong { font-family: var(--ethiopic) }
+.ny-reel-label { font: 500 11px/1 var(--mono); color: var(--gold); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 5px }
+html[lang='ti'] .ny-reel-label { font-family: var(--ethiopic); text-transform: none; letter-spacing: 0 }
+.ny-reel-gift { font-size: 13.5px; color: var(--gold-hi); margin-top: 4px }
+.ny-reel-burst { right: 18px; top: 50% }
+.ny-spin.done .ny-reel { border-color: var(--gold) }
+.ny-spin-btn { min-width: 130px }
+.ny-spin-btn:disabled { opacity: .7; cursor: default }
+@media (max-width: 760px) {
+  .ny-spin { grid-template-columns: 1fr; padding: 20px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .logo-party i { animation: ny-twinkle 1.8s ease-in-out infinite }
+  .logo-party i:nth-child(2) { animation-delay: .6s }
+  .logo-party i:nth-child(3) { animation-delay: 1.2s }
+  @keyframes ny-twinkle { 0%, 100% { opacity: .25; transform: scale(.7) } 50% { opacity: 1; transform: scale(1.15) rotate(20deg) } }
+  .brand.festive b { animation: ny-shine 4s linear infinite }
+  .ny-spin.spinning .ny-reel-item { animation: ny-roll .12s linear }
+  @keyframes ny-roll { from { transform: translateY(-60%); opacity: .2 } to { transform: none; opacity: 1 } }
+  .ny-spin.done .ny-reel-item { animation: ny-land .5s cubic-bezier(.3, 1.6, .5, 1) }
+  @keyframes ny-land { from { transform: translateY(-30%) scale(.9) } to { transform: none } }
+  .ny-spin.idle .ny-spin-btn { animation: ny-glow 2.4s ease-in-out infinite }
+  .ny-reel-burst i { animation: ny-burst 1.6s cubic-bezier(.2, .7, .3, 1) forwards }
+}

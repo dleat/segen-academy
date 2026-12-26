@@ -90,6 +90,11 @@ const en = {
   nyGift: 'Pay for any course by 7 January and get 7 extra days free.',
   nyEnds: 'Offer ends in', nyD: 'd', nyH: 'h', nyM: 'm', nyS: 's',
   nyBuy: 'New Year gift: you get 7 extra days free when Dleat approves this payment.',
+  nyPlus7: '+ 7 extra days free',
+  spinEyebrow: 'New Year game', spinTitle: 'Spin for your 2027 course',
+  spinSub: 'Not sure where to start? Tap Spin and let the new year choose for you.',
+  spinWho: 'Which course is yours?', spinBtn: 'Spin', spinAgain: 'Spin again',
+  spinResult: 'Your course for 2027', spinBuy: 'Start this course',
 
   ...jobsEn,
 }
@@ -161,6 +166,11 @@ const ti: Partial<Dict> = {
   nyGift: 'ክሳብ 7 ጥሪ ዝኾነ ኮርስ ክፈል፡ 7 ተወሳኺ መዓልታት ብነጻ ውሰድ።',
   nyEnds: 'ዝተረፈ ግዜ',
   nyBuy: 'ህያብ ሓድሽ ዓመት፦ ድለት ነዚ ክፍሊት ምስ ኣጽደቐ፡ 7 ተወሳኺ መዓልታት ብነጻ ትረክብ።',
+  nyPlus7: '+ 7 ተወሳኺ መዓልታት ብነጻ',
+  spinEyebrow: 'ጸወታ ሓድሽ ዓመት', spinTitle: 'ዙርዮ፡ ናይ 2027 ኮርስካ ርከብ',
+  spinSub: 'ካበይ ክትጅምር ኣይፈለጥካን? ዙርዮ ጠውቕ፡ ሓድሽ ዓመት ይምረጸልካ።',
+  spinWho: 'ኣየናይ ኮርስ ናትካ እዩ?', spinBtn: 'ዙርዮ', spinAgain: 'ደጊምካ ዙርዮ',
+  spinResult: 'ናይ 2027 ኮርስካ', spinBuy: 'ነዚ ኮርስ ጀምር',
 
   ...jobsTi,
 }
