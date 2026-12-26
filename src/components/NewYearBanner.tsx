@@ -12,6 +12,15 @@ const CONFETTI: [number, number, number, number, boolean][] = Array.from({ lengt
   i % 3 === 0,
 ])
 
+// Firework bursts: [left %, top %, delay s, colour class]
+const FIREWORKS: [number, number, number, string][] = [
+  [5, 22, 0, ''],
+  [92, 28, 1.1, 'hi'],
+  [62, 22, 2.2, 'white'],
+  [48, 88, 3.1, 'hi'],
+]
+const SPARKS = Array.from({ length: 12 }, (_, i) => i * 30)
+
 const pad = (n: number) => String(n).padStart(2, '0')
 
 export default function NewYearBanner() {
@@ -38,6 +47,15 @@ export default function NewYearBanner() {
           />
         ))}
       </div>
+      <div className="ny-fireworks" aria-hidden="true">
+        {FIREWORKS.map(([x, y, delay, tone], i) => (
+          <span key={i} className={`fw ${tone}`} style={{ left: `${x}%`, top: `${y}%`, ['--d' as string]: `${delay}s` }}>
+            {SPARKS.map((a) => (
+              <i key={a} style={{ ['--a' as string]: `${a}deg` }} />
+            ))}
+          </span>
+        ))}
+      </div>
       <div className="wrap ny-inner">
         <div className="ny-text">
           <strong className="ny-title">{kind === 'genna' ? t('nyGenna') : t('nyTitle')}</strong>
@@ -53,7 +71,9 @@ export default function NewYearBanner() {
               <small>{t('nyH')}</small>
               <b>{pad(left.minutes)}</b>
               <small>{t('nyM')}</small>
-              <b>{pad(left.seconds)}</b>
+              <b key={left.seconds} className="tick">
+                {pad(left.seconds)}
+              </b>
               <small>{t('nyS')}</small>
             </span>
           </div>
