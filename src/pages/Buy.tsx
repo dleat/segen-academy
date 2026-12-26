@@ -4,6 +4,7 @@ import { CONTACT_PHONE, formatPhone } from '../components/Layout'
 import { useAuth } from '../lib/auth'
 import { loadCatalogue, loadSettings, type Purchase } from '../lib/data'
 import { useI18n } from '../lib/i18n'
+import { season } from '../lib/newYear'
 import { supabase } from '../lib/supabase'
 import { useLoad } from '../lib/useLoad'
 import NotFound from './NotFound'
@@ -77,6 +78,7 @@ export default function Buy() {
         {courses.length > 1 && <span className="muted">{courses.map((c) => pick(c, 'title')).join(' + ')}</span>}
       </div>
       {priceNote && <p className="notice">{priceNote}</p>}
+      {season() && !done && <p className="notice">{t('nyBuy')}</p>}
 
       {done ? (
         <div className="card">

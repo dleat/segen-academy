@@ -11,6 +11,7 @@ import {
   type Purchase,
   type Settings,
 } from '../lib/data'
+import { NEW_YEAR_BONUS_DAYS, isNewYearPayment } from '../lib/newYear'
 import { supabase } from '../lib/supabase'
 import { useLoad } from '../lib/useLoad'
 import { EditorsAdmin, JobsAdmin } from './AdminJobs'
@@ -99,11 +100,24 @@ function Payments({ catalogue }: { catalogue: Catalogue }) {
       const reason = window.prompt('Why is this receipt rejected? The student will see this.', 'Payment not received')
       if (reason === null) return
       args = { ...args, p_reason: reason }
-    } else if (!window.confirm(`Approve ${p.profile?.full_name || 'this student'} for ${offerTitle(catalogue, p.offer_id)}? Their month starts today.`)) {
-      return
+    } else {
+      const bonus = isNewYearPayment(p.created_at)
+        ? `\n\nNew Year gift: ${NEW_YEAR_BONUS_DAYS} extra days are added because they paid between 1 and 7 January.`
+        : ''
+      if (!window.confirm(`Approve ${p.profile?.full_name || 'this student'} for ${offerTitle(catalogue, p.offer_id)}? Their month starts today.${bonus}`)) {
+        return
+      }
     }
     const { error } = await supabase.rpc(fn, args)
-    setError(error?.message ?? null)
+    let message = error?.message ?? null
+    // Payments sent during the New Year week get their bonus days right away.
+    if (!error && fn === 'approve_purchase' && isNewYearPayment(p.created_at)) {
+      const extra = await supabase.rpc('extend_purchase', { p_purchase_id: p.id, p_days: NEW_YEAR_BONUS_DAYS })
+      if (extra.error) {
+        message = `Approved, but the ${NEW_YEAR_BONUS_DAYS} New Year days were not added (${extra.error.message}). Use Extra days in Students.`
+      }
+    }
+    setError(message)
     list.reload()
   }
 
@@ -119,6 +133,7 @@ function Payments({ catalogue }: { catalogue: Catalogue }) {
           <Receipt path={p.receipt_path} />
           <div className="admin-body">
             <h3>{p.profile?.full_name || 'No name'}</h3>
+            {isNewYearPayment(p.created_at) && <span className="ny-pill">New Year +{NEW_YEAR_BONUS_DAYS} days</span>}
             <div className="muted">
               {p.profile?.phone} · {p.profile?.country}
             </div>

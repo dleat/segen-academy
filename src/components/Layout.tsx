@@ -2,6 +2,8 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
 import { useI18n } from '../lib/i18n'
 import { isConnected } from '../lib/supabase'
+import NewYearBanner from './NewYearBanner'
+import { season } from '../lib/newYear'
 
 export const CONTACT_PHONE = '+251979298765'
 
@@ -18,10 +20,21 @@ export default function Layout() {
   return (
     <>
       {!isConnected && <div className="note">{t('notConnected')}</div>}
+      <NewYearBanner />
       <header>
         <div className="wrap bar">
-          <Link className="brand" to="/" aria-label="Segen Editing Academy home">
-            <img src="/logo-mark.jpg" alt="" width={70} height={36} />
+          <Link className={`brand${season() ? ' festive' : ''}`} to="/" aria-label="Segen Editing Academy home">
+            <span className="logo-box">
+              <img src="/logo-mark.jpg" alt="" width={70} height={36} />
+              {season() && (
+                <span className="logo-party" aria-hidden="true">
+                  <i>✦</i>
+                  <i>✦</i>
+                  <i>✦</i>
+                  <em>2027</em>
+                </span>
+              )}
+            </span>
             <span>
               <b>SEGEN</b>
               <small>EDITING ACADEMY</small>
